@@ -3,7 +3,7 @@
     "message": "Smart Form Autofill"
   },
   "extShortName": {
-    "message": "Smart Autofill"
+    "message": "SmartFill"
   },
   "extDesc": {
     "message": "Automate web form filling using fixed values, smart random generators, and Google Gemini AI document extraction."
