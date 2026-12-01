@@ -1,0 +1,11 @@
+{
+  "extName": {
+    "message": "Smart Form Autofill"
+  },
+  "extShortName": {
+    "message": "Smart Autofill"
+  },
+  "extDesc": {
+    "message": "أتمتة تعبئة نماذج صفحات الويب بالقيم الثابتة والذكاء الاصطناعي (Google Gemini) واستخراج بيانات الصور والمستندات."
+  }
+}

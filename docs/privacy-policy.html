@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy — Smart Form Autofill</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+      background: #f4f6fa;
+      color: #0f172a;
+      line-height: 1.7;
+      padding: 32px 16px;
+    }
+    .wrap {
+      max-width: 820px;
+      margin: 0 auto;
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 32px 36px;
+      box-shadow: 0 4px 18px rgba(15, 23, 42, 0.05);
+    }
+    h1 { font-size: 24px; color: #1e3a8a; margin-bottom: 6px; }
+    h2 { font-size: 17px; color: #0f172a; margin: 22px 0 8px; }
+    p, li { font-size: 14.5px; color: #334155; }
+    ul { padding-inline-start: 22px; margin: 8px 0; }
+    li { margin-bottom: 6px; }
+    .meta { font-size: 13px; color: #64748b; margin-bottom: 18px; }
+    hr { border: none; border-top: 1px solid #e2e8f0; margin: 30px 0; }
+    .ar { direction: rtl; text-align: right; }
+    a { color: #1d4ed8; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Privacy Policy — Smart Form Autofill</h1>
+    <div class="meta">Effective Date: December 2026 • Developer: Ali Hussein Ghani</div>
+
+    <h2>1. Overview</h2>
+    <p>Smart Form Autofill is a browser productivity extension that helps users automate repetitive form filling using locally stored values, smart random generators, and optional AI document extraction via the user's own Google Gemini API key.</p>
+
+    <h2>2. Data Storage & Processing</h2>
+    <ul>
+      <li><strong>Local-Only Storage:</strong> All configured pages, field selectors, saved static values, temporary per-page extraction cache, language preferences, and your Google Gemini API key are stored strictly locally in your browser using <code>chrome.storage.local</code>.</li>
+      <li><strong>No Developer Servers:</strong> The developer does not operate any backend server that collects, logs, or receives your browsing history, form entries, uploaded documents, or API keys.</li>
+      <li><strong>Google Gemini API (User-Initiated Only):</strong> Images, PDFs, or text you explicitly attach for AI extraction are sent directly from your browser to Google's Generative Language API (<code>generativelanguage.googleapis.com</code>) using your own API key solely to extract the form fields you configured.</li>
+      <li><strong>No Ads or Tracking:</strong> The extension contains no third-party analytics, advertising SDKs, or user tracking scripts.</li>
+    </ul>
+
+    <h2>3. Permissions Explained</h2>
+    <ul>
+      <li><code>storage</code>: Saves your configured pages, field rules, saved values, cache, and preferences locally.</li>
+      <li><code>activeTab</code>, <code>tabs</code>, <code>scripting</code>, and host permissions: Enables picking form fields on user-selected websites, filling forms, syncing custom UI widgets (Select2, PrimeReact, etc.), and communicating with Google Gemini API.</li>
+    </ul>
+
+    <h2>4. Contact</h2>
+    <p>For privacy questions or support, contact the developer:<br />
+      Email: <a href="mailto:alishhtor@gmail.com">alishhtor@gmail.com</a> • Telegram: <a href="https://t.me/AShhtor">@AShhtor</a>
+    </p>
+
+    <hr />
+
+    <div class="ar">
+      <h1>سياسة الخصوصية — Smart Form Autofill</h1>
+      <div class="meta">تاريخ السريان: ديسمبر 2026 • المطور: علي حسين غني</div>
+
+      <h2>1. نظرة عامة</h2>
+      <p>إضافة Smart Form Autofill هي أداة إنتاجية للمتصفح تساعد المستخدمين على أتمتة تعبئة النماذج المتكررة باستخدام قيم محفوظة محلياً، ومولّدات عشوائية، واستخراج اختياري لبيانات الصور والمستندات عبر مفتاح Google Gemini API الخاص بالمستخدم.</p>
+
+      <h2>2. تخزين البيانات ومعالجتها</h2>
+      <ul>
+        <li><strong>تخزين محلي فقط:</strong> تُحفظ جميع الصفحات المضافة، إعدادات الحقول، القيم المحفوظة، الكاش المؤقت لكل صفحة، ومفتاح Gemini API محلياً داخل متصفحك فقط عبر <code>chrome.storage.local</code>.</li>
+        <li><strong>بدون خوادم تتبع:</strong> لا يجمع المطور ولا يستقبل أي بيانات تصفح أو نماذج أو صور أو مفاتيح API على أي خادم خارجي.</li>
+        <li><strong>Google Gemini API (بطلب المستخدم فقط):</strong> لا تُرسل الصور أو ملفات PDF إلا عند قيامك برفعها والضغط على «تعبئة الصفحة»، وتُرسل مباشرةً من متصفحك إلى واجهة Google Gemini باستخدام مفتاحك الخاص فقط.</li>
+        <li><strong>بدون إعلانات أو تتبع:</strong> الإضافة خالية تماماً من الإعلانات أو أدوات التتبع.</li>
+      </ul>
+
+      <h2>3. التواصل والدعم</h2>
+      <p>للاستفسارات أو الدعم الفني:<br />
+        البريد الإلكتروني: <a href="mailto:alishhtor@gmail.com">alishhtor@gmail.com</a> • تليجرام: <a href="https://t.me/AShhtor">@AShhtor</a>
+      </p>
+    </div>
+  </div>
+</body>
+</html>

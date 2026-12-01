@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>نموذج تجريبي — حجز سفر وبيانات جواز</title>
+  <style>
+    * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Arial, sans-serif; }
+    body { background: #f1f5f9; color: #0f172a; margin: 0; padding: 30px 16px; }
+    .container { max-width: 760px; margin: 0 auto; background: #fff; border-radius: 16px; padding: 26px 28px; box-shadow: 0 8px 30px rgba(15, 23, 42, 0.08); border: 1px solid #e2e8f0; }
+    h1 { margin: 0 0 6px; font-size: 22px; color: #1e3a8a; }
+    .sub { color: #64748b; font-size: 13.5px; margin-bottom: 22px; }
+    .section-title { font-size: 15px; font-weight: 700; color: #4338ca; border-bottom: 1px solid #e2e8f0; padding-bottom: 6px; margin: 20px 0 12px; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .group { display: flex; flex-direction: column; gap: 5px; }
+    .full { grid-column: 1 / -1; }
+    label { font-size: 13px; font-weight: 700; color: #334155; }
+    input[type="text"], input[type="email"], input[type="tel"], input[type="date"], select, textarea {
+      width: 100%; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 9px; font-size: 14px; outline: none;
+    }
+    input:focus, select:focus, textarea:focus { border-color: #2563eb; box-shadow: 0 0 0 3px rgba(37,99,235,0.12); }
+    .radios { display: flex; gap: 16px; padding-top: 6px; }
+    .radios label { font-weight: 600; display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
+    .check { display: inline-flex; align-items: center; gap: 8px; margin-top: 10px; cursor: pointer; font-weight: 600; }
+    .actions { margin-top: 22px; display: flex; gap: 10px; }
+    button { border: none; border-radius: 10px; padding: 11px 20px; font-size: 14px; font-weight: 700; cursor: pointer; }
+    .btn-submit { background: #2563eb; color: #fff; }
+    .btn-reset { background: #e2e8f0; color: #0f172a; }
+    .result { margin-top: 16px; padding: 12px 14px; border-radius: 10px; background: #ecfdf5; border: 1px solid #a7f3d0; color: #065f46; display: none; }
+    @media (max-width: 640px) { .grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>✈️ نموذج تجريبي لاختبار إضافة «المعبّئ الذكي»</h1>
+    <p class="sub">استخدم هذه الصفحة لتجربة تحديد الحقول (نص، قوائم منسدلة، تاريخ، اختيار مفرد، مربع اختيار) وتعبئتها بالقيم الثابتة أو عبر صورة جواز/تذكرة باستخدام Google Gemini.</p>
+
+    <form id="demo-form">
+      <div class="section-title">1. بيانات المسافر والجواز (مثالية للتعبئة بالذكاء الاصطناعي ✨)</div>
+      <div class="grid">
+        <div class="group">
+          <label for="first_name">الاسم الأول (First Name)</label>
+          <input type="text" id="first_name" name="firstName" placeholder="مثال: MOHAMMED" />
+        </div>
+        <div class="group">
+          <label for="last_name">اسم العائلة (Last Name)</label>
+          <input type="text" id="last_name" name="lastName" placeholder="مثال: ALHARBI" />
+        </div>
+        <div class="group">
+          <label for="passport_number">رقم جواز السفر (Passport Number)</label>
+          <input type="text" id="passport_number" name="passportNumber" placeholder="مثال: A12345678" />
+        </div>
+        <div class="group">
+          <label for="nationality">الجنسية (Nationality)</label>
+          <select id="nationality" name="nationality">
+            <option value="">-- اختر الجنسية --</option>
+            <option value="SA">السعودية (Saudi Arabia)</option>
+            <option value="AE">الإمارات (UAE)</option>
+            <option value="EG">مصر (Egypt)</option>
+            <option value="JO">الأردن (Jordan)</option>
+            <option value="KW">الكويت (Kuwait)</option>
+            <option value="QA">قطر (Qatar)</option>
+            <option value="SY">سوريا (Syria)</option>
+            <option value="IQ">العراق (Iraq)</option>
+            <option value="MA">المغرب (Morocco)</option>
+            <option value="OTHER">أخرى (Other)</option>
+          </select>
+        </div>
+        <div class="group">
+          <label for="birth_date">تاريخ الميلاد (Date of Birth)</label>
+          <input type="date" id="birth_date" name="birthDate" />
+        </div>
+        <div class="group">
+          <label for="passport_expiry">تاريخ انتهاء الجواز (Expiry Date)</label>
+          <input type="date" id="passport_expiry" name="passportExpiry" />
+        </div>
+        <div class="group">
+          <label>الجنس (Gender)</label>
+          <div class="radios">
+            <label><input type="radio" name="gender" value="M" /> ذكر (Male)</label>
+            <label><input type="radio" name="gender" value="F" /> أنثى (Female)</label>
+          </div>
+        </div>
+        <div class="group">
+          <label for="flight_number">شركة الطيران / رقم الرحلة</label>
+          <input type="text" id="flight_number" name="flightNumber" placeholder="مثال: Iraqi Airways / IA123" />
+        </div>
+        <div class="group">
+          <label for="travel_date_text">تاريخ السفر (dd/mm/yyyy — محاكاة Datepicker)</label>
+          <input type="text" id="travel_date_text" name="travelDate" class="datepicker_Date hasDatepicker" placeholder="dd/mm/yyyy" />
+        </div>
+        <div class="group">
+          <label for="travel_time">وقت الرحلة (HH:MM)</label>
+          <input type="time" id="travel_time" name="travelTime" />
+        </div>
+      </div>
+
+      <div class="section-title">2. بيانات التواصل والحجز (مثالية للقيم الثابتة أو المحفوظة ⚡)</div>
+      <div class="grid">
+        <div class="group">
+          <label for="contact_email">البريد الإلكتروني</label>
+          <input type="email" id="contact_email" name="email" placeholder="name@example.com" />
+        </div>
+        <div class="group">
+          <label for="contact_phone">رقم الجوال</label>
+          <input type="tel" id="contact_phone" name="phone" placeholder="+9665..." />
+        </div>
+        <div class="group">
+          <label for="cabin_class">درجة السفر</label>
+          <select id="cabin_class" name="cabinClass">
+            <option value="">-- اختر الدرجة --</option>
+            <option value="economy">السياحية (Economy)</option>
+            <option value="business">رجال الأعمال (Business)</option>
+            <option value="first">الأولى (First Class)</option>
+          </select>
+        </div>
+        <div class="group">
+          <label for="agency_name">اسم المكتب / الجهة</label>
+          <input type="text" id="agency_name" name="agency" placeholder="اسم المكتب" />
+        </div>
+        <div class="group full">
+          <label for="notes">ملاحظات إضافية</label>
+          <textarea id="notes" name="notes" rows="2" placeholder="أي ملاحظات أخرى..."></textarea>
+        </div>
+      </div>
+
+      <label class="check">
+        <input type="checkbox" id="agree_terms" name="agreeTerms" />
+        <span>أقرّ بصحة جميع البيانات المدخلة أعلاه</span>
+      </label>
+
+      <div class="actions">
+        <button type="submit" class="btn-submit">تأكيد النموذج</button>
+        <button type="reset" class="btn-reset">مسح الحقول</button>
+      </div>
+    </form>
+
+    <div class="result" id="result-box"></div>
+  </div>
+
+  <script>
+    document.getElementById('demo-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const box = document.getElementById('result-box');
+      box.style.display = 'block';
+      box.textContent = '✅ تم استلام النموذج التجريبي بنجاح!';
+    });
+  </script>
+</body>
+</html>

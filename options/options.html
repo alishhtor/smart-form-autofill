@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Form Autofill — Settings</title>
+  <link rel="stylesheet" href="options.css" />
+</head>
+<body>
+  <div class="layout">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <img src="../icons/icon48.png" alt="Logo" />
+        <div>
+          <h1>Smart Form Autofill</h1>
+          <span data-i18n="settingsSub">الإعدادات والإدارة</span>
+        </div>
+      </div>
+
+      <div class="sidebar-quick-bar">
+        <button type="button" id="btn-opt-lang" class="side-pill">EN</button>
+        <button type="button" id="btn-opt-guide" class="side-pill" data-i18n="helpTitle">دليل الاستخدام</button>
+      </div>
+
+      <nav class="nav">
+        <button class="nav-item active" data-tab="pages">
+          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+          <span data-i18n="tabPages">الصفحات والحقول</span>
+        </button>
+        <button class="nav-item" data-tab="variables">
+          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+          <span data-i18n="tabVariables">القيم المحفوظة</span>
+        </button>
+        <button class="nav-item" data-tab="ai">
+          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 3l1.912 5.813a2 2 0 0 0 1.275 1.275L21 12l-5.813 1.912a2 2 0 0 0-1.275 1.275L12 21l-1.912-5.813a2 2 0 0 0-1.275-1.275L3 12l5.813-1.912a2 2 0 0 0 1.275-1.275L12 3z"/></svg>
+          <span data-i18n="tabAi">الذكاء الاصطناعي</span>
+        </button>
+        <button class="nav-item" data-tab="license">
+          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg>
+          <span data-i18n="subTab">الاشتراك</span>
+        </button>
+        <button class="nav-item" data-tab="general">
+          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          <span data-i18n="tabGeneral">عام والنسخ الاحتياطي</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="dev-card">
+          <span class="dev-label" data-i18n="devRole">برمجة وتطوير</span>
+          <strong class="dev-name" data-i18n="devName">علي حسين غني</strong>
+          <div class="dev-links">
+            <a href="https://t.me/AShhtor" target="_blank" rel="noopener">@AShhtor</a>
+            <span>•</span>
+            <a href="mailto:alishhtor@gmail.com">alishhtor@gmail.com</a>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="main">
+      <!-- TAB 1: SAVED PAGES & FIELDS -->
+      <section id="tab-pages" class="tab-panel active">
+        <div class="panel-header">
+          <h2 data-i18n="tabPages">الصفحات والحقول</h2>
+          <button id="btn-new-page" class="btn btn-primary">
+            <svg class="ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            <span data-i18n="newPageBtn">صفحة جديدة</span>
+          </button>
+        </div>
+
+        <div class="pages-workspace">
+          <div class="pages-list-col">
+            <input type="text" id="pages-search" class="search-input" data-i18n-placeholder="searchPh" />
+            <div id="pages-list" class="pages-list"></div>
+          </div>
+
+          <div class="page-editor-col" id="page-editor-container">
+            <div class="empty-state" id="page-editor-empty">
+              <svg class="empty-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+              <h3 data-i18n="selectPageHint">اختر صفحة للتعديل أو أضف صفحة جديدة</h3>
+            </div>
+
+            <div id="page-editor" class="hidden">
+              <div class="card">
+                <div class="card-header">
+                  <h3 data-i18n="pageSettingsTitle">إعدادات الصفحة</h3>
+                  <div class="row-actions">
+                    <button id="btn-clear-this-cache" class="btn btn-outline btn-sm hidden" data-i18n="clearPageCacheBtn">تفريغ الكاش</button>
+                    <button id="btn-duplicate-page" class="btn btn-secondary btn-sm" data-i18n="duplicateBtn">نسخ</button>
+                    <button id="btn-delete-page" class="btn btn-danger-outline btn-sm" data-i18n="delete">حذف</button>
+                  </div>
+                </div>
+
+                <div class="grid-2">
+                  <div class="form-group">
+                    <label for="edit-page-name" data-i18n="pageName">اسم الصفحة</label>
+                    <input type="text" id="edit-page-name" />
+                  </div>
+                  <div class="form-group">
+                    <label for="edit-page-url" data-i18n="pageUrl">الرابط</label>
+                    <input type="text" id="edit-page-url" dir="ltr" />
+                  </div>
+                </div>
+
+                <div class="toggles-bar">
+                  <label class="checkbox-pill">
+                    <input type="checkbox" id="edit-page-enabled" />
+                    <span data-i18n="enabled">مفعّل</span>
+                  </label>
+                  <label class="checkbox-pill">
+                    <input type="checkbox" id="edit-page-autofill" />
+                    <span data-i18n="autoFillOnLoad">تعبئة تلقائية عند الفتح</span>
+                  </label>
+                  <label class="checkbox-pill">
+                    <input type="checkbox" id="edit-page-floating" />
+                    <span data-i18n="floatingBtnLabel">زر التعبئة العائم</span>
+                  </label>
+                </div>
+
+                <details class="adv-box">
+                  <summary data-i18n="advancedOptions">خيارات متقدمة</summary>
+                  <div class="form-group" style="margin-top:8px;max-width:260px;">
+                    <label for="edit-page-match" data-i18n="matchType">المطابقة</label>
+                    <select id="edit-page-match">
+                      <option value="prefix" data-i18n="matchPrefix">بداية الرابط</option>
+                      <option value="exact" data-i18n="matchExact">تامة</option>
+                      <option value="domain" data-i18n="matchDomain">الموقع</option>
+                      <option value="wildcard" data-i18n="matchWildcard">شامل (*)</option>
+                      <option value="regex" data-i18n="matchRegex">Regex</option>
+                    </select>
+                  </div>
+                </details>
+
+                <div class="card-footer">
+                  <button id="btn-save-page-meta" class="btn btn-primary" data-i18n="savePageBtn">حفظ الإعدادات</button>
+                </div>
+              </div>
+
+              <div class="card" style="margin-top: 14px;">
+                <div class="card-header">
+                  <h3><span data-i18n="fieldsTitle">الحقول</span> (<span id="editor-fields-count">0</span>)</h3>
+                  <button id="btn-add-field-manual" class="btn btn-outline btn-sm" data-i18n="addFieldBtn">+ إضافة حقل</button>
+                </div>
+                <div id="editor-fields-list" class="editor-fields-list"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: REUSABLE STATIC VARIABLES -->
+      <section id="tab-variables" class="tab-panel">
+        <div class="panel-header">
+          <h2 data-i18n="varsHeading">القيم المحفوظة</h2>
+          <div class="row-actions">
+            <button id="btn-add-starter-vars" class="btn btn-secondary" data-i18n="starterExamplesBtn">أمثلة جاهزة</button>
+            <button id="btn-new-variable" class="btn btn-primary" data-i18n="newVarBtn">+ قيمة جديدة</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div id="variables-list" class="variables-grid"></div>
+        </div>
+      </section>
+
+      <!-- TAB 3: GOOGLE GEMINI AI SETTINGS -->
+      <section id="tab-ai" class="tab-panel">
+        <div class="panel-header">
+          <h2 data-i18n="aiHeading">إعدادات Google Gemini</h2>
+        </div>
+
+        <div class="card">
+          <div class="form-group">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+              <label for="ai-api-key" data-i18n="apiKeyLabel">مفتاح API</label>
+              <span id="ai-key-status-pill" class="badge badge-muted" data-i18n="apiKeyUnset">غير مضبوط</span>
+            </div>
+            <div class="input-with-btn">
+              <input type="password" id="ai-api-key" dir="ltr" autocomplete="new-password" />
+              <button type="button" id="btn-clear-api-key" class="btn btn-danger-outline btn-sm hidden" data-i18n="deleteKeyBtn">حذف المفتاح</button>
+            </div>
+            <div class="field-hint">
+              <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener" data-i18n="getKeyLink">الحصول على مفتاح مجاني من Google AI Studio ↗</a>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="form-group">
+              <label for="ai-model" data-i18n="modelLabel">النموذج</label>
+              <div class="input-with-btn">
+                <select id="ai-model"></select>
+                <button type="button" id="btn-discover-models" class="btn btn-outline btn-sm">
+                  <svg class="ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+                  <span data-i18n="refreshModelsBtn">تحديث</span>
+                </button>
+              </div>
+              <div class="lite-badge-row">
+                <span class="lite-tag" data-i18n="liteRecommend">موصى به: نماذج Lite (أسرع وأخف)</span>
+                <span id="models-discovery-status" class="discovery-status"></span>
+              </div>
+            </div>
+
+            <div class="form-group hidden" id="custom-model-group">
+              <label for="ai-custom-model" data-i18n="customModelLabel">اسم النموذج المخصص</label>
+              <input type="text" id="ai-custom-model" dir="ltr" placeholder="gemini-2.5-flash-lite" />
+            </div>
+          </div>
+
+          <details class="adv-box">
+            <summary data-i18n="advancedOptions">خيارات متقدمة</summary>
+            <div class="form-group" style="margin-top:8px;">
+              <label for="ai-global-instructions" data-i18n="globalInstructionsLabel">تعليمات عامة إضافية (اختياري)</label>
+              <textarea id="ai-global-instructions" rows="2" data-i18n-placeholder="globalInstructionsPh"></textarea>
+            </div>
+          </details>
+
+          <div class="card-footer">
+            <button id="btn-save-ai" class="btn btn-primary" data-i18n="save">حفظ</button>
+            <button id="btn-test-ai" class="btn btn-outline" data-i18n="testConnectionBtn">اختبار الاتصال</button>
+            <span id="ai-test-result" class="inline-status"></span>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 4: SUBSCRIPTION & ACTIVATION -->
+      <section id="tab-license" class="tab-panel">
+        <div class="panel-header">
+          <h2 data-i18n="subTab">الاشتراك</h2>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h3 data-i18n="subStatus">حالة الاشتراك</h3>
+            <span id="lic-status-badge" class="badge badge-muted"></span>
+          </div>
+
+          <div class="grid-2">
+            <div class="form-group">
+              <label data-i18n="deviceIdLabel">رمز الجهاز</label>
+              <div class="input-with-btn">
+                <input type="text" id="lic-device-id" dir="ltr" readonly />
+                <button type="button" id="btn-opt-copy-device" class="btn btn-outline btn-sm" data-i18n="copy">نسخ</button>
+              </div>
+            </div>
+            <div class="form-group">
+              <label data-i18n="subRemaining">المتبقي</label>
+              <input type="text" id="lic-remaining" readonly />
+            </div>
+          </div>
+
+          <div id="lic-details-grid" class="grid-2 hidden">
+            <div class="form-group">
+              <label data-i18n="subCustomer">العميل / الترخيص</label>
+              <input type="text" id="lic-customer" readonly />
+            </div>
+            <div class="form-group">
+              <label data-i18n="subExpires">تاريخ الانتهاء</label>
+              <input type="text" id="lic-expires" dir="ltr" readonly />
+            </div>
+          </div>
+
+          <div class="row-actions">
+            <a href="https://t.me/AShhtor" target="_blank" rel="noopener" class="btn btn-outline btn-sm" data-i18n="contactTelegram">تواصل عبر تليجرام (@AShhtor)</a>
+            <a href="mailto:alishhtor@gmail.com" class="btn btn-secondary btn-sm">alishhtor@gmail.com</a>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top: 14px;">
+          <h3 data-i18n="subRenewTitle">تفعيل أو تجديد الاشتراك</h3>
+          <div class="form-group">
+            <label for="opt-license-code" data-i18n="licenseCodeLabel">كود التفعيل</label>
+            <textarea id="opt-license-code" rows="3" dir="ltr" placeholder="SFH1...."></textarea>
+          </div>
+          <div class="card-footer">
+            <button id="btn-opt-activate" class="btn btn-primary" data-i18n="subRenewBtn">تفعيل / تجديد</button>
+            <button id="btn-opt-deactivate" class="btn btn-danger-outline hidden" data-i18n="subDeactivateBtn">إلغاء التفعيل</button>
+            <span id="opt-license-msg" class="inline-status"></span>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 5: GENERAL & BACKUP -->
+      <section id="tab-general" class="tab-panel">
+        <div class="panel-header">
+          <h2 data-i18n="generalHeading">عام والنسخ الاحتياطي</h2>
+        </div>
+
+        <div class="card">
+          <h3 data-i18n="preferencesTitle">التخصيص</h3>
+          <div class="settings-list">
+            <div class="setting-row">
+              <strong data-i18n="prefLanguage">لغة الواجهة</strong>
+              <select id="gen-language" style="width: 150px;">
+                <option value="ar">العربية (Arabic)</option>
+                <option value="en">English</option>
+              </select>
+            </div>
+
+            <label class="setting-row">
+              <strong data-i18n="prefFloating">إظهار زر التعبئة العائم على الصفحات</strong>
+              <input type="checkbox" id="gen-show-floating" />
+            </label>
+
+            <label class="setting-row">
+              <strong data-i18n="prefHighlight">تمييز الحقول المعبأة باللون الأخضر</strong>
+              <input type="checkbox" id="gen-highlight" />
+            </label>
+
+            <details class="adv-box">
+              <summary data-i18n="advancedOptions">خيارات متقدمة</summary>
+              <div class="setting-row" style="margin-top:8px;">
+                <strong data-i18n="prefDelay">تأخير التعبئة التلقائية (ms)</strong>
+                <input type="number" id="gen-delay" min="0" max="10000" step="100" style="width: 100px;" />
+              </div>
+            </details>
+          </div>
+          <div class="card-footer">
+            <button id="btn-save-general" class="btn btn-primary" data-i18n="save">حفظ</button>
+            <button id="btn-clear-all-caches" class="btn btn-danger-outline" data-i18n="clearAllCacheBtn">تفريغ كاش جميع الصفحات</button>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top: 14px;">
+          <h3 data-i18n="backupTitle">النسخ الاحتياطي (JSON)</h3>
+          <div class="row-actions">
+            <button id="btn-export-json" class="btn btn-outline" data-i18n="exportBtn">تصدير الإعدادات</button>
+            <label class="btn btn-secondary" style="cursor: pointer;">
+              <span data-i18n="importMergeBtn">استيراد ودمج</span>
+              <input type="file" id="import-merge-file" accept="application/json" hidden />
+            </label>
+            <label class="btn btn-danger-outline" style="cursor: pointer;">
+              <span data-i18n="importReplaceBtn">استبدال الكل</span>
+              <input type="file" id="import-replace-file" accept="application/json" hidden />
+            </label>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Variable Modal -->
+  <div id="var-modal" class="modal-backdrop hidden">
+    <div class="modal modal-lg">
+      <div class="modal-header">
+        <h3 id="var-modal-title" data-i18n="varsHeading">القيم المحفوظة</h3>
+        <button class="modal-close" id="var-modal-close">×</button>
+      </div>
+      <div class="modal-body">
+        <input type="hidden" id="var-id" />
+        <div class="grid-2">
+          <div class="form-group">
+            <label for="var-label" data-i18n="varNameLabel">الاسم</label>
+            <input type="text" id="var-label" />
+          </div>
+          <div class="form-group">
+            <label for="var-category" data-i18n="varCategoryLabel">التصنيف</label>
+            <input type="text" id="var-category" value="عام" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label data-i18n="varKindLabel">نوع القيمة</label>
+          <div class="mode-pills">
+            <button type="button" class="var-kind-pill mode-pill active" data-kind="single" data-i18n="varKindSingle">قيمة ثابتة</button>
+            <button type="button" class="var-kind-pill mode-pill" data-kind="random_list" data-i18n="varKindList">قائمة عشوائية</button>
+            <button type="button" class="var-kind-pill mode-pill" data-kind="random_phone" data-i18n="varKindPhone">رقم عشوائي (77/78)</button>
+          </div>
+        </div>
+
+        <div id="var-pane-single" class="form-group">
+          <label for="var-value" data-i18n="varValueLabel">القيمة</label>
+          <input type="text" id="var-value" />
+        </div>
+
+        <div id="var-pane-list" class="form-group hidden">
+          <label for="var-list-items" data-i18n="varListLabel">خيارات القائمة (كل خيار في سطر)</label>
+          <textarea id="var-list-items" rows="5"></textarea>
+        </div>
+
+        <div id="var-pane-phone" class="form-group hidden">
+          <div class="grid-2">
+            <div class="form-group">
+              <label for="var-phone-prefixes" data-i18n="varPrefixesLabel">البدايات المسموحة</label>
+              <input type="text" id="var-phone-prefixes" dir="ltr" value="77, 78" />
+            </div>
+            <div class="form-group">
+              <label for="var-phone-length" data-i18n="varDigitsLabel">عدد الخانات</label>
+              <input type="number" id="var-phone-length" min="6" max="15" value="10" />
+            </div>
+          </div>
+          <div class="input-with-btn" style="margin-top: 6px; align-items: center;">
+            <input type="text" id="var-phone-sample" dir="ltr" readonly />
+            <button type="button" id="btn-preview-phone" class="btn btn-outline btn-sm" data-i18n="previewSampleBtn">توليد مثال</button>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button id="btn-save-var" class="btn btn-primary" data-i18n="save">حفظ</button>
+        <button id="btn-cancel-var" class="btn btn-secondary" data-i18n="cancel">إلغاء</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Field Modal -->
+  <div id="field-modal" class="modal-backdrop hidden">
+    <div class="modal modal-lg">
+      <div class="modal-header">
+        <h3 id="field-modal-title" data-i18n="quickEditTitle">تعديل الحقل</h3>
+        <button class="modal-close" id="field-modal-close">×</button>
+      </div>
+      <div class="modal-body">
+        <input type="hidden" id="fld-id" />
+        <div class="form-group">
+          <label for="fld-label" data-i18n="varNameLabel">الاسم</label>
+          <input type="text" id="fld-label" />
+        </div>
+
+        <div class="form-group">
+          <label data-i18n="modeLabel">طريقة التعبئة</label>
+          <div class="mode-pills">
+            <button type="button" class="mode-pill active" data-mode="static" data-i18n="modeStatic">قيمة ثابتة</button>
+            <button type="button" class="mode-pill" data-mode="variable" data-i18n="modeVariable">محفوظة</button>
+            <button type="button" class="mode-pill" data-mode="ai" data-i18n="modeAi">ذكاء اصطناعي</button>
+          </div>
+        </div>
+
+        <div id="fld-pane-static" class="form-group">
+          <label for="fld-static-val" data-i18n="staticValLabel">القيمة الثابتة</label>
+          <input type="text" id="fld-static-val" />
+        </div>
+
+        <div id="fld-pane-variable" class="form-group hidden">
+          <label for="fld-var-id" data-i18n="savedVarLabel">القيمة المحفوظة</label>
+          <select id="fld-var-id"></select>
+        </div>
+
+        <div id="fld-pane-ai" class="form-group hidden">
+          <label for="fld-ai-prompt" data-i18n="aiPromptLabel">ماذا يستخرج الذكاء الاصطناعي؟</label>
+          <textarea id="fld-ai-prompt" rows="2"></textarea>
+        </div>
+
+        <details class="adv-box">
+          <summary data-i18n="advancedOptions">خيارات متقدمة</summary>
+          <div class="grid-2" style="margin-top:8px;">
+            <div class="form-group">
+              <label for="fld-selector">CSS Selector</label>
+              <input type="text" id="fld-selector" dir="ltr" />
+            </div>
+            <div class="form-group">
+              <label for="fld-type">Type</label>
+              <select id="fld-type">
+                <option value="text">text</option>
+                <option value="email">email</option>
+                <option value="tel">tel</option>
+                <option value="number">number</option>
+                <option value="date">date</option>
+                <option value="time">time</option>
+                <option value="select">select</option>
+                <option value="textarea">textarea</option>
+                <option value="checkbox">checkbox</option>
+                <option value="radio">radio</option>
+                <option value="contenteditable">contenteditable</option>
+              </select>
+            </div>
+          </div>
+        </details>
+
+        <label class="checkbox-pill" style="align-self: flex-start;">
+          <input type="checkbox" id="fld-enabled" checked />
+          <span data-i18n="enabled">مفعّل</span>
+        </label>
+      </div>
+      <div class="modal-footer">
+        <button id="btn-save-field" class="btn btn-primary" data-i18n="save">حفظ</button>
+        <button id="btn-cancel-field" class="btn btn-secondary" data-i18n="cancel">إلغاء</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+  <script type="module" src="options.js"></script>
+</body>
+</html>

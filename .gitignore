@@ -1,0 +1,12 @@
+# Strictly exclude private developer keygen (contains ECDSA Private Key!)
+developer-keygen/
+
+# Exclude generated release ZIP archives
+release/
+*.zip
+
+# OS & Editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log

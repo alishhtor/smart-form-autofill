@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Form Autofill</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="app">
+    <!-- Header -->
+    <header class="header">
+      <div class="brand">
+        <img src="../icons/icon48.png" alt="Logo" class="brand-icon" />
+        <div class="brand-text">
+          <h1>Smart Form Autofill</h1>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button id="btn-lang-toggle" class="lang-btn" title="Switch Language">EN</button>
+        <button id="btn-open-help" class="icon-btn" data-i18n-title="helpTitle" title="دليل الاستخدام">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        </button>
+        <button id="btn-open-options" class="icon-btn" data-i18n-title="settingsTitle" title="الإعدادات">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Activation Gate View -->
+    <section id="activation-view" class="card activation-card hidden">
+      <div class="act-head">
+        <div class="act-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        </div>
+        <div>
+          <h2 id="act-title" data-i18n="actTitle">تفعيل الاشتراك</h2>
+          <p class="act-sub" id="act-subtitle" data-i18n="actSub">أرسل رمز الجهاز للمطور للحصول على كود التفعيل</p>
+        </div>
+      </div>
+
+      <div class="device-box">
+        <span class="device-label" data-i18n="deviceIdLabel">رمز الجهاز</span>
+        <div class="device-row">
+          <code id="popup-device-id" dir="ltr">DEV-....</code>
+          <button type="button" id="btn-copy-device-id" class="chip-btn" data-i18n="copy">نسخ</button>
+        </div>
+      </div>
+
+      <a href="https://t.me/AShhtor" target="_blank" rel="noopener" class="tg-link" data-i18n="contactTelegram">تواصل عبر تليجرام (@AShhtor)</a>
+
+      <div class="form-group">
+        <label for="popup-license-input" data-i18n="licenseCodeLabel">كود التفعيل</label>
+        <textarea id="popup-license-input" rows="2" dir="ltr" placeholder="SFH1...."></textarea>
+      </div>
+
+      <button id="btn-activate-popup" class="btn btn-primary" data-i18n="activateBtn">تفعيل الاشتراك</button>
+      <div id="act-error" class="status-box error hidden"></div>
+    </section>
+
+    <!-- Unsupported Page -->
+    <section id="unsupported-view" class="card empty-card hidden">
+      <div class="empty-icon-box">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/></svg>
+      </div>
+      <h3 data-i18n="unsupportedTitle">صفحة غير مدعومة</h3>
+      <button id="btn-unsupported-options" class="btn btn-secondary" data-i18n="openSettingsBtn">فتح الإعدادات</button>
+    </section>
+
+    <!-- New Page View -->
+    <section id="new-page-view" class="card hidden">
+      <div class="card-head">
+        <h2 data-i18n="addCurrentPage">إضافة الصفحة الحالية</h2>
+        <span class="pill pill-muted" data-i18n="badgeNew">جديدة</span>
+      </div>
+
+      <div class="form-group">
+        <label for="new-page-name" data-i18n="pageName">اسم الصفحة</label>
+        <input type="text" id="new-page-name" data-i18n-placeholder="pageNamePh" />
+      </div>
+
+      <details class="adv-inline">
+        <summary data-i18n="advancedOptions">خيارات متقدمة</summary>
+        <div class="form-row" style="margin-top:7px;">
+          <div class="form-group flex-1">
+            <label for="new-page-pattern" data-i18n="pageUrl">الرابط</label>
+            <input type="text" id="new-page-pattern" dir="ltr" />
+          </div>
+          <div class="form-group" style="width: 110px;">
+            <label for="new-page-match" data-i18n="matchType">المطابقة</label>
+            <select id="new-page-match">
+              <option value="prefix" data-i18n="matchPrefix">بداية الرابط</option>
+              <option value="exact" data-i18n="matchExact">تامة</option>
+              <option value="domain" data-i18n="matchDomain">الموقع</option>
+              <option value="wildcard" data-i18n="matchWildcard">شامل (*)</option>
+            </select>
+          </div>
+        </div>
+      </details>
+
+      <div class="btn-stack">
+        <button id="btn-add-and-pick" class="btn btn-primary">
+          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3"/></svg>
+          <span data-i18n="addAndPickBtn">إضافة وتحديد الحقول</span>
+        </button>
+        <button id="btn-add-only" class="btn btn-secondary" data-i18n="addOnlyBtn">إضافة الصفحة فقط</button>
+      </div>
+    </section>
+
+    <!-- Matched Page View -->
+    <main id="matched-page-view" class="stack hidden">
+      <!-- Page Control Bar -->
+      <section class="card compact-card">
+        <div class="page-top">
+          <select id="matched-page-select" class="page-select"></select>
+          <button id="btn-manage-page" class="icon-btn-light" data-i18n-title="edit" title="تعديل">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4Z"/></svg>
+          </button>
+        </div>
+
+        <div class="inline-controls">
+          <label class="switch-inline">
+            <input type="checkbox" id="toggle-autofill-load" />
+            <span class="switch-track"></span>
+            <span data-i18n="autoFillOnLoad">تعبئة تلقائية عند الفتح</span>
+          </label>
+          <div class="tool-icons">
+            <button id="btn-pick-field" class="chip-btn">
+              <svg class="ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.5"/></svg>
+              <span data-i18n="pickBtn">تحديد</span>
+            </button>
+            <button id="btn-scan-fields" class="chip-btn">
+              <svg class="ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              <span data-i18n="scanBtn">فحص</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Per-Page Cache Bar -->
+      <section id="cache-bar" class="cache-bar hidden">
+        <div class="cache-info">
+          <svg class="ic-sm cache-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/><path d="M3 12c0 1.66 4 3 9 3s9-1.34 9-3"/></svg>
+          <div class="cache-meta">
+            <span class="cache-title" data-i18n="cacheTitle">بيانات محفوظة مؤقتاً</span>
+            <span class="cache-sub" id="cache-meta-text"></span>
+          </div>
+        </div>
+        <div class="cache-actions">
+          <button id="btn-refill-cache" class="btn-cache-fill">
+            <svg class="ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
+            <span data-i18n="cacheRefillBtn">إعادة تعبئة</span>
+          </button>
+          <button id="btn-clear-cache" class="btn-cache-clear" data-i18n-title="cacheClearTitle" title="تفريغ الكاش">
+            <svg class="ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg>
+          </button>
+        </div>
+      </section>
+
+      <!-- Unified Fill Card -->
+      <section id="unified-fill-card" class="card fill-card">
+        <div class="card-head">
+          <h2 data-i18n="fillPageTitle">تعبئة الصفحة</h2>
+          <div class="summary-pills" id="fill-summary-badges"></div>
+        </div>
+
+        <div id="ai-upload-block" class="ai-upload-block hidden">
+          <div id="api-key-warning" class="alert-warn hidden">
+            <span data-i18n="apiKeyMissing">مفتاح Gemini API غير مضبوط</span>
+            <button id="btn-goto-api-settings" class="link-btn" data-i18n="setupNow">إعداد</button>
+          </div>
+
+          <label class="dropzone" id="ai-dropzone">
+            <input type="file" id="ai-file-input" accept="image/*,application/pdf" multiple hidden />
+            <svg class="dz-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+            <div class="dz-text">
+              <span class="dz-title" data-i18n="uploadTitle">ارفع صورة أو PDF</span>
+              <span class="dz-sub" data-i18n="uploadSub">أو اسحب / الصق (Ctrl+V)</span>
+            </div>
+          </label>
+
+          <div id="attached-files-list" class="file-chips hidden"></div>
+
+          <textarea id="ai-extra-text" rows="1" data-i18n-placeholder="extraTextPh"></textarea>
+        </div>
+
+        <button id="btn-fill-unified" class="btn btn-primary btn-fill-main">
+          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+          <span id="btn-fill-label">تعبئة الصفحة</span>
+        </button>
+
+        <div id="fill-status" class="status-box hidden"></div>
+      </section>
+
+      <!-- Fields List -->
+      <section class="card compact-card">
+        <div class="card-head">
+          <h2><span data-i18n="fieldsTitle">الحقول</span> (<span id="fields-count">0</span>)</h2>
+          <button id="btn-add-another-rule" class="link-btn" data-i18n="addAnotherRule">+ صفحة أخرى</button>
+        </div>
+        <div id="fields-list" class="fields-list"></div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer-credit">
+      <span><span data-i18n="devCreditPrefix">تطوير:</span> <strong data-i18n="devName">علي حسين غني</strong></span>
+      <button type="button" id="footer-license-pill" class="lic-pill hidden"></button>
+    </footer>
+
+    <!-- Scan Fields Drawer -->
+    <section id="scan-drawer" class="drawer hidden">
+      <div class="drawer-head">
+        <h3 data-i18n="scanDrawerTitle">الحقول المكتشفة</h3>
+        <button id="btn-close-scan" class="icon-btn-light" data-i18n-title="close">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div id="scan-list" class="scan-list"></div>
+      <div class="drawer-foot">
+        <button id="btn-save-scanned" class="btn btn-primary" data-i18n="addSelectedBtn">إضافة المحدد</button>
+      </div>
+    </section>
+
+    <!-- Quick Field Edit Drawer -->
+    <section id="edit-field-drawer" class="drawer hidden">
+      <div class="drawer-head">
+        <h3 data-i18n="quickEditTitle">تعديل الحقل</h3>
+        <button id="btn-close-edit-field" class="icon-btn-light" data-i18n-title="close">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+
+      <div class="edit-drawer-body">
+        <input type="hidden" id="qe-field-id" />
+        <div class="form-group">
+          <label for="qe-label" data-i18n="varNameLabel">الاسم</label>
+          <input type="text" id="qe-label" />
+        </div>
+
+        <div class="form-group">
+          <label data-i18n="modeLabel">طريقة التعبئة</label>
+          <div class="qe-mode-tabs">
+            <button type="button" class="qe-mode-btn active" data-mode="static" data-i18n="modeStatic">قيمة ثابتة</button>
+            <button type="button" class="qe-mode-btn" data-mode="variable" data-i18n="modeVariable">محفوظة</button>
+            <button type="button" class="qe-mode-btn" data-mode="ai" data-i18n="modeAi">ذكاء اصطناعي</button>
+          </div>
+        </div>
+
+        <div id="qe-pane-static" class="form-group">
+          <label for="qe-static-val" data-i18n="staticValLabel">القيمة الثابتة</label>
+          <div id="qe-static-wrap"></div>
+          <div id="qe-date-chips" class="qe-chips hidden">
+            <button type="button" class="qe-chip" data-val="{today}" data-i18n="dateTodayChip">تاريخ اليوم ({today})</button>
+            <button type="button" class="qe-chip" data-val="{tomorrow}" data-i18n="dateTomorrowChip">تاريخ الغد ({tomorrow})</button>
+          </div>
+        </div>
+
+        <div id="qe-pane-variable" class="form-group hidden">
+          <label for="qe-var-id" data-i18n="savedVarLabel">القيمة المحفوظة</label>
+          <select id="qe-var-id"></select>
+        </div>
+
+        <div id="qe-pane-ai" class="form-group hidden">
+          <label for="qe-ai-prompt" data-i18n="aiPromptLabel">ماذا يستخرج الذكاء الاصطناعي؟</label>
+          <textarea id="qe-ai-prompt" rows="3"></textarea>
+        </div>
+      </div>
+
+      <div class="drawer-foot">
+        <button id="btn-save-edit-field" class="btn btn-primary" data-i18n="saveChangesBtn">حفظ التعديل</button>
+      </div>
+    </section>
+
+    <div id="popup-toast" class="toast hidden"></div>
+  </div>
+
+  <script type="module" src="popup.js"></script>
+</body>
+</html>
